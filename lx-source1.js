@@ -1,10 +1,526 @@
 /**
- * @name 长青SVIP音源
- * @description 音源更新，关注微信公众号: 元力菌
- * @version 1.3.0
- * @author SVIP
- * @mail 微信公众号: 元力菌
- * @homepage 微信公众号: 元力菌
- * @update_url https://13413.kstore.vip/lxmusic/changqing.json
+ * @name 安妮独家音源 v7 洛雪版（QQ 修复）
+ * @description 安妮独家音源 V7 移植到洛雪的音乐源
+ * @version 7.0.1
+ * @author 电狗（原音源）/ 移植：风宝 / QQ 修复：-
+ *
+ * 7.0.1 变更：
+ *   - 修复 QQ 音乐取链必定失败：tx 的 rid 改为 songmid 优先（原来错传 strMediaMid）
+ *   - 业务性失败不再反复重试，报错从 ~13.6s 缩短到 ~1s
  */
-const{EVENT_NAMES:_pVHY,request:_Upx,on:_ej,send:_MBDf}=globalThis.lx,_jd=((r,e,t)=>{let n="",l=18306;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([-12019,35139,4763,23612,-13317],[20096,49526,19164,38015,1087,41218,5281,59913],14374),_qw=(((r,e,t)=>[-27579,-3624,-3882,36109,-28559,-7248,-28915,-3615,-3953,-29284,-28547,-7246,35795,-3613,-3947,36171,35430,-7187,35801,-3613,-3949,36170,35438,14073,35737,10481,10831,-29226,-28512].reduce((r,n,l)=>{let o=(n+t^e[l%e.length])+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:1944}).r)(0,[65121,25714,40152,65497,781,22080],29328)+((r,e,t)=>[69612,48089,64052,73976,34653,45699,70685,41529,66949,48101,64047,73981,78385,45701,42342,71558,46147,64930,64051,73978,34662,45678].reduce((r,n,l)=>{let o=(n-t^e[l%e.length])+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:58586}).r)(0,[43195,41191,40293,15311,54624,43590,18586,17734],23751)).slice(3,-1),_dab={kg:{"128k":((r,e,t)=>{let n="",l=47683;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([31797,60625,58683,34324,60622,58667,34328,60610],[41858,51551,49319],9607),"320k":((r,e,t)=>[31045,28879,-1487,-14968,-19240,32122].map((r,n)=>String.fromCharCode(r+t^e[n%e.length])).join(""))(0,[57176,54975,24641,11241,6839,58138,3164],26104),flac:(((r,e,t)=>[73700,23627,31143].reduce((r,n,l)=>{let o=n-t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:32851}).r)(0,[23876,6610,14103,63412,49477,60840,13412],17063)+((r,e,t)=>[4294905653,4294939500,4294918863,4294905650,4294939503].reduce((r,n,l)=>r+String.fromCharCode((n^e[l%e.length])+t),""))(0,[41845,16175,61064],21548)+((r,e,t)=>[22590,4294927095,4294906889].reduce((r,n,l)=>{let o=(n^e[l%e.length])+t+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:5305}).r)(0,[53275,65136,34928],25479)+((r,e,t)=>{let n="",l=51147;for(let o=0;o<r.length;o++){let g=r[o]-t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([33112,71248,61986,56634],[38660,58829,49577,44214],12402)).slice(3,-4)},tx:{"128k":(((r,e,t)=>[4294922051].map((r,n)=>String.fromCharCode((r^e[n%e.length])+t)).join(""))(0,[52227,59698,55782,25548],32051)+((r,e,t)=>{let n="",l=63249;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([40126,13180,74737,2529],[57164,2541,6540,13180,23298,58683,57616,19692],14992)+((r,e,t)=>[4294960094,4294923457].reduce((r,n,l)=>{let o=(n^e[l%e.length])+t^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:19364}).r)(0,[6815,63815,49021,18185],21119)+((r,e,t)=>{let n="",l=57991;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([29404,29665,-14194,25318,13319],[56083,14351,58180,46894,30712,44966,53656,52753],21532)).slice(1,-3),"320k":((r,e,t)=>[30663,76028,61114,23378,74765,76046].reduce((r,n,l)=>{let o=n-t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:62881}).r)(0,[53523,54801,39898,2147],21232),flac:(((r,e,t)=>[4294918722,4294946746].reduce((r,n,l)=>{let o=(n^e[l%e.length])+t^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:2560}).r)(0,[52456,11040,3634,56489,62954],31643)+((r,e,t)=>{let n="",l=63658;for(let o=0;o<r.length;o++){let g=(r[o]-t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([82647,23994,27675,62380],[59681,2456,6107,40845,23632],21534)+((r,e,t)=>{let n="",l=44229;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([38643,721,82180,114339,59996,50501],[59713,11989,27385,38238,50766],11268)+((r,e,t)=>[26266,27769].reduce((r,n,l)=>r+String.fromCharCode((n^e[l%e.length])-t),""))(0,[31060,29695,33776,33010,41746,42701,58592],8036)).slice(4,-2)},wy:{"128k":(((r,e,t)=>{let n="",l=40217;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t+l;n+=String.fromCharCode(g),l=g}return n})([65043,27202],[56732,43585,2593,56471,54840,12229,5327],16317)+((r,e,t)=>[29351,71575].reduce((r,n,l)=>{let o=n-t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:27251}).r)(0,[20794,57389,20702],14189)+((r,e,t)=>{let n="",l=38146;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([57625,15971,55368],[33022,18662,7462,54883,10988,18224],2696)+((r,e,t)=>[29033,53620,88915,28998].reduce((r,n,l)=>r+String.fromCharCode(n-t^e[l%e.length]),""))(0,[4697,29233,64582],24369)).slice(2,-1),"320k":((r,e,t)=>[23780,40257,41692,23792,40258,41692].reduce((r,n,l)=>r+String.fromCharCode(n+t^e[l%e.length]),""))(0,[40439,56727,58338],16558),flac:(((r,e,t)=>{let n="",l=53812;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([50615,41360,40555,16902,1285],[6364,42678,41836,18179,2531,12484,25837,11223],1274)+((r,e,t)=>{let n="",l=42276;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t+l;n+=String.fromCharCode(g),l=g}return n})([60691,47880,15946],[63078,31511,65109],16346)+((r,e,t)=>{let n="",l=44818;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([40785,14487,57518],[16679,6018,53222,25206,22006],12053)+((r,e,t)=>[28405,37293,57994].reduce((r,n,l)=>{let o=(n+t^e[l%e.length])+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:51150}).r)(0,[20068,39348,5441,36239,7639],2055)).slice(2,-4)},kw:{"128k":(((r,e,t)=>[4294919150,4294962251,4294903905,4294922233,4294919125,4294962264,4294903884,4294922198,4294919131].map((r,n)=>String.fromCharCode((r^e[n%e.length])+t)).join(""))(0,[42873,2298,60627,43878],7106)+((r,e,t)=>{let n="",l=1499;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([43686],[48896,8215,3707,49407,50059,37576],4100)).slice(1,-1),"320k":((r,e,t)=>{let n="",l=14379;for(let o=0;o<r.length;o++){let g=r[o]-t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([55440,34383,84049,67139,54932,79326],[17072,10400,60079,43184,30988,55363,51058],23954),flac:(((r,e,t)=>[38404,62944,31330].reduce((r,n,l)=>r+String.fromCharCode(n-t^e[l%e.length]),""))(0,[27962,52550,20975,44438],10403)+((r,e,t)=>[66130,36049,64579,2285,40921,31356].reduce((r,n,l)=>{let o=(n^e[l%e.length])-t^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:55198}).r)(0,[10839,56518,44108,22725,53205],20492)+((r,e,t)=>[44163,-10439].reduce((r,n,l)=>{let o=n+t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:14399}).r)(0,[50365,10123,6043],20580)+((r,e,t)=>{let n="",l=54868;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([70616,799,39740],[7501,15321,41952,11570,10594,4446,39281,41419],14446)).slice(4,-2)},mg:{"128k":(((r,e,t)=>{let n="",l=54823;for(let o=0;o<r.length;o++){let g=(r[o]-t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([33114,62707,76910],[10540,35150,20936,733,22769,34334],32329)+((r,e,t)=>{let n="",l=8063;for(let o=0;o<r.length;o++){let g=r[o]-t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([13792,45367,28051,6885],[652,39167,21824],6220)+((r,e,t)=>{let n="",l=3720;for(let o=0;o<r.length;o++){let g=(r[o]-t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([59182,34742,77996,82258],[38985,62913,19664,50114,52730],32127)+((r,e,t)=>[64141,71780,40004].reduce((r,n,l)=>{let o=n-t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:52641}).r)(0,[1199,59209,27419,40875],12579)).slice(4,-2),"320k":((r,e,t)=>[41370,12309,41204,34636,140,5825].reduce((r,n,l)=>{let o=(n+t^e[l%e.length])+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:44670}).r)(0,[33950,25575,11043,47914,52117,19105],13279),flac:((r,e,t)=>{let n="",l=53828;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([15491,48974,48603,7593,50957,29454,3090,4659],[46061,58515,58113,17131,60496,39001,12610,14197],9538)}},_ru={kg:{musicUrl(r,e){let t="";const n=r.hash;return console.log(e,n),t=`http://yinyue.haitangw.net/kg/kg_song_kw.php?type=mp3&id=${n}&level=${e}`,new Promise(r=>{r(t)})}},tx:{musicUrl(r,e){let t="";const n=r.songmid;return console.log(e,n),t=`http://yinyue.haitangw.net/qq/qq_kw.php?type=mp3&id=${n}&level=${e}`,new Promise(r=>{r(t)})}},wy:{musicUrl(r,e){let t="";const n=r.songmid;return console.log(e,n),t=`http://yinyue.haitangw.net/wy/wy.php?type=mp3&id=${n}&level=${e}`,new Promise(r=>{r(t)})}},kw:{musicUrl(r,e){let t="";const n=r.songmid;return console.log(e,n),t=`http://yinyue.haitangw.net/kw/kw.php?type=mp3&id=${n}&level=${e}`,new Promise(r=>{r(t)})}},mg:{musicUrl(r,e){let t="";const n=r.songmid;return console.log(e,n),t=`http://yinyue.haitangw.net/mg/migu.php?type=mp3&id=${n}&level=${e}`,new Promise(r=>{r(t)})}}},_nzi=(r,e)=>{const t=r.split(((r,e,t)=>{let n=r.length,l="";for(;n--;)l=String.fromCharCode(r[n]+t^e[n%e.length])+l;return l})([28528],[43730,50390,36764,24934,6264,37200],15244)).map(Number),n=e.split(((r,e,t)=>{let n="",l=26716;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([13822],[62765,57060,16736,31878,17439],26465)).map(Number);for(let r=0;r<Math.max(t.length,n.length);r++){const e=t[r]||0,l=n[r]||0;if(e>l)return 1;if(e<l)return-1}return 0},_ui=async()=>new Promise((r,e)=>{var t,n;_Upx(_qw,{method:(t=[5984,46691,64106,18135,43054,24446,64421],n=675,[40449,111810,63704].reduce((r,e,l)=>{let o=(e^t[l%t.length])-n+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:31113}).r),timeout:3e3},(e,t)=>{if(e||t.statusCode!==99924+99724-99724)return console.log((n=[31241,50954,25722,36285],l=26134,[4294946959,4294929925,4294966913,4294906003,4294945890,43764,17267].reduce((r,e,t)=>{let o=(e^n[t%n.length])+l^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:22620}).r),e||t.statusMessage),void r(null);var n,l,o,g;try{const e=t.body;_nzi(_jd,e.version)<0?r({version:e.version,updateUrl:e.updateUrl,description:e.description||""}):r(null)}catch(e){console.log((((r,e,t)=>{let n="",l=14636;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([18506,19041,11183,-6585],[27388,20491,28406,49785],25983)+((r,e,t)=>{let n="",l=617;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([6806,35855,79494],[39149,41987,9406,15004,54244,53500,4002,5596],7508)+(o=[32034,43333,50685,62558,40048,30532,31340,38983],g=20720,[32566,26843,-5041,30394].reduce((r,e,t)=>{let n=(e+g^o[t%o.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:41693}).r)+((r,e,t)=>{let n="",l=29273;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([16290,10773,24328],[34705,27682,6871,27245,13958],17872)).slice(3,-2),e),r(null)}})});_ej(_pVHY.request,({source:r,action:e,info:t})=>{if(e===((r,e,t)=>{let n="",l=50602;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([4811,-5508,-24438,-22566,-10332,10550,29479,-22578],[45619,24745,59729,57865],30245))return console.log(_ru[r].musicUrl(t.musicInfo,_dab[r][t.type]),r),_ru[r].musicUrl(t.musicInfo,_dab[r][t.type])}),_ui().then(r=>{if(r){const e=`发现新版本 v${r.version}\n${r.description?(E=[1197,22908,59164,138,34923],z=17761,[29078,5335,36296,-15019,36487,-16554].reduce((r,e,t)=>{let n=e+z^E[t%E.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:54446}).r+r.description+(N=[663,47639,44837,35575,53319,17753,22587,20151],T=15611,[2474].reduce((r,e,t)=>{let n=(e^N[t%N.length])+T^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:18482}).r)):""}请更新后使用`;return _MBDf(_pVHY.updateAlert,{log:e,updateUrl:r.updateUrl}),void console.log(((r,e,t)=>{let n=r.length,l="";for(;n--;)l=String.fromCharCode((r[n]^e[n%e.length])+t)+l;return l})([4294922338,37571,4294927335,45803,4294927951,4294908011,38227,34962,4294926627,4294920067,4294909775,34653,4294919439,4294933269,4294920778,4294929721,4294930814,4294934028,4294922533,4294909785],[45931,36907,38671],28872),r)}var e,t,n,l,o,g,h,C,i,u,p,d,f,a,m,c,S,s,y,_,w,k,q,v,U,j,$,x,b,M,D,P,V,H,Y,B,N,T,E,z;console.log(((r,e,t)=>{let n="",l=47455;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([-2975,48916,26137,57241,944,12197,2226,24794,20086,12170,11074,48669,29220,-4561],[46412,10641,35285,62413,8406],7255)),_MBDf(_pVHY.inited,{openDevTools:!1,sources:{kg:{name:((r,e,t)=>{let n="",l=2179;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([5087,32601,16900,19657],[35771,6193,15860,864,57452,22072],26740),type:((r,e,t)=>{let n="",l=40859;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([33168,5644,81914,85549,95007],[20629,26167,20427,15876,818,64896,4186],28723),actions:[(Y=[22202,7893,59220,31302,453,32352,32317],B=18724,[32653,-10846,40531,12537,-18310].reduce((r,e,t)=>{let n=e+B^Y[t%Y.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:40534}).r+(V=[57088,17587,17563,8324,14802],H=3398,[53947,18698,18740,11565,13385].map((r,e)=>String.fromCharCode((r^V[e%V.length])-H)).join(""))+(D=[17093,29549,5096,44939],P=14853,[52053,50844,75316,59795].reduce((r,e,t)=>{let n=(e-P^D[t%D.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:11485}).r)).slice(4,-2)],qualitys:[(b=[41970,51754,22874,61137,17831,11705,37907,61704],M=25490,[5459,43455,15046,36148].reduce((r,e,t)=>{let n=(e^b[t%b.length])-M^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:21310}).r),($=[6158,14165,51602],x=20876,[18865,26347,38958,18937].reduce((r,e,t)=>r+String.fromCharCode((e^$[t%$.length])-x),"")),((r,e,t)=>{let n=r.length,l="";for(;n--;)l=String.fromCharCode((r[n]^e[n%e.length])+t)+l;return l})([4294933143,4294913668,4294906080,4294907723],[37411,50750,63567,65530],6066)]},tx:{name:(U=[15377,6279,25210,32031,45765,51640,33772,13165],j=8981,[77162,15262,55530,42093].reduce((r,e,t)=>{let n=(e^U[t%U.length])-j+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:4622}).r),type:(q=[26104,17983,35047,10188,2076,55945,12952],v=26992,[4294940094,4294955175,7785,45386,40598].reduce((r,e,t)=>{let n=(e^q[t%q.length])+v+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:42679}).r),actions:[(((r,e,t)=>{let n="",l=51681;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t+l;n+=String.fromCharCode(g),l=g}return n})([4294960211,4294947929,24038,4294936818,4294961938],[22873,12971,56143,3632,28157],31038)+(w=[5221,63017,42253,50061,2278],k=23114,[25891,86137,65377,73169].reduce((r,e,t)=>{let n=e-k^w[t%w.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:7881}).r)+((r,e,t)=>{let n="",l=31703;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([25459,15376],[64075,8653,63392,10667,37637],7606)+(y=[41981,43205,8928,60917,17968,7485,50432,49699],_=32333,[120960,120532,23739].reduce((r,e,t)=>{let n=(e^y[t%y.length])-_+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:828}).r)).slice(4,-2)],qualitys:[((r,e,t)=>{let n="",l=28001;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t^l;n+=String.fromCharCode(g),l=g}return n})([33389,4294935672,4294903649,4294907758],[60217,30847,64367],1020),(S=[51141,49905,57530,17853],s=24095,[34595,4294927123,4294918489,4294961025].reduce((r,e,t)=>{let n=(e^S[t%S.length])+s^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:40758}).r),((r,e,t)=>{let n="",l=4300;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([8609,35084,45461,48242],[28989,46832,36458,33670],16370)]},wy:{name:(m=[48059,17075,11103],c=32742,[81958,49827,81083,57854].reduce((r,e,t)=>{let n=e-c^m[t%m.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:31628}).r),type:((r,e,t)=>{let n="",l=60889;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([127920,40746,55785,33034,40740],[51163,55781,40788],18103),actions:[(f=[19947,42042,38308,7584,62495,60256],a=24177,[4294962199,4294903358,4294916006,4294949976,4294923757,4294920836,4294963178,4294903233].reduce((r,e,t)=>r+String.fromCharCode((e^f[t%f.length])+a),""))],qualitys:[((r,e,t)=>{let n="",l=50307;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([32995,23896,41586,51516],[21783,28185,45886,55725,20478,26410],4290),((r,e,t)=>{let n="";for(let l=0;l<r.length;l++)n+=String.fromCharCode((r[l]^e[l%e.length])+t);return n})([4294911217,4294963169,4294954569,4294940379],[55571,4608,13206,26817,23617,57555,53321,34621],593),(p=[25091,9227,11163,44421,33020,3831],d=12485,[70570,21702,23643,56908].reduce((r,e,t)=>{let n=e-d^p[t%p.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:32896}).r)]},kw:{name:(i=[27591,44663,48145,16848,8007,27851,17059,54975],u=29386,[-4172,15281,-18269,33987].reduce((r,e,t)=>{let n=(e+u^i[t%i.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:63154}).r),type:((r,e,t)=>{let n="",l=16404;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([-11448,10271,38459,-1211,19647],[52473,24959,12397,52075,31213],14680),actions:[(((r,e,t)=>{let n="",l=56957;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([12255,114565,37172,431,114675],[18426,63928,55105],17997)+((r,e,t)=>{let n="",l=5849;for(let o=0;o<r.length;o++){let g=r[o]-t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([29857,34912,62334,66253,50878,25128],[8720,18517,45899,49899,34467],16385)).slice(2,-1)],qualitys:[(h=[59013,6162,54928,53646,10398,45580],C=18863,[44901,20979,40823,39828].reduce((r,e,t)=>r+String.fromCharCode((e^h[t%h.length])-C),"")),((r,e,t)=>{let n="",l=16380;for(let o=0;o<r.length;o++){let g=r[o]-t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([70684,67544,11828,24170],[50965,60567,4848,17267,48781,19709,13771,61750],6978),((r,e,t)=>{let n="",l=42792;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([7110,51208,65786,20857],[17572,52770,1763,22367],1572)]},mg:{name:((r,e,t)=>{let n="",l=49946;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t+l;n+=String.fromCharCode(g),l=g}return n})([4294953710,30939,11618,32036],[11249,56093,5690,9997,44343,11217,41749],23604),type:(o=[57564,16906,25676,46886,58549,4092,12729,31147],g=11242,[37028,28140,51100,29882,18233].reduce((r,e,t)=>{let n=(e-g^o[t%o.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:31751}).r),actions:[(n=[20412,21624,16334,40850,36569,9549,31935],l=10237,[10986,31837,26565,51077,46800,19832,42133,30623].reduce((r,e,t)=>{let o=e-l^n[t%n.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:19772}).r)],qualitys:[((r,e,t)=>{let n="",l=57688;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t^l;n+=String.fromCharCode(g),l=g}return n})([27504,4294932571,4294966196,4294950395],[7232,60817,28261,11233],27193),(e=[43211,36068,237,59257,15722,41839],t=9914,[39943,26155,-9675,49256].reduce((r,n,l)=>{let o=n+t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:27193}).r),((r,e,t)=>{let n="",l=40800;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([50075,-1090,40817,-3433],[40297,13460,10160,11113,14576,30864,25256,54556],14548)]}}})}).catch(r=>{var e,t,n,l,o,g,h,C,i,u,p,d,f,a,m,c,S,s,y,_,w,k,q,v,U,j,$,x,b,M,D,P,V,H,Y,B,N,T,E,z,A,I,F,G,J,K,L,O;console.log((o=[45837,23739,18260],g=31773,[26309,-18252,15444,-12315,9706,12033,29685,-17525].reduce((r,e,t)=>{let n=(e+g^o[t%o.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:44647}).r+(n=[33381,38695,53139,49225,42375,62148],l=1159,[5998,31081,8397,50030,20803].reduce((r,e,t)=>{let o=(e^n[t%n.length])+l+r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:53713}).r)+(e=[13654,61443,23050],t=4263,[43482,65731,27319,17873,65821].reduce((r,n,l)=>{let o=n-t^e[l%e.length]^r.p;return r.r+=String.fromCharCode(o),r.p=o,r},{r:"",p:44127}).r)).slice(1,-4),r),_MBDf(_pVHY.inited,{openDevTools:!1,sources:{kg:{name:((r,e,t)=>{let n="",l=6113;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t^l;n+=String.fromCharCode(g),l=g}return n})([23582,4294931535,12889,60596],[22766,39229,46755,11197,38891,64431,43736],4762),type:(L=[44199,12099,58697],O=19020,[4408,25895,44827,59073,25877].reduce((r,e,t)=>{let n=(e^L[t%L.length])-O^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:29502}).r),actions:[(J=[26388,24997,6376,46403,21217,13117],K=16661,[25388,23891,-10315,29750,27658,35766].reduce((r,e,t)=>{let n=(e+K^J[t%J.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:15657}).r+((r,e,t)=>{let n=r.length,l="";for(;n--;)l=String.fromCharCode(r[n]+t^e[n%e.length])+l;return l})([40982,-855,16296,7414,54897],[49118,7173,24381,15601,63098,32982,46146,15046],8103)).slice(2,-1)],qualitys:[(F=[9028,50131,31067,59037,62523,27123,7076,11092],G=19286,[-10209,30859,11789,39840].map((r,e)=>String.fromCharCode(r+G^F[e%F.length])).join("")),(A=[33332,30142,34456,4286,883],I=1803,[32830,31946,36261,6128].reduce((r,e,t)=>{let n=e-I^A[t%A.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:64308}).r),(E=[17029,40490,65453],z=18499,[47324,54887,47101,2752].reduce((r,e,t)=>{let n=(e^E[t%E.length])-z^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:45680}).r)]},tx:{name:(N=[7997,22428,16710,56258,37545,17503],T=11544,[70776,33960,66533,12153].reduce((r,e,t)=>{let n=e-T^N[t%N.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:63529}).r),type:((r,e,t)=>{let n="",l=6133;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([-23330,16115,13136,-1077,1909],[258,45239,42250,28061,31035],29116),actions:[(Y=[31965,51510,64256,49804,55230],B=6296,[44697,53717,58304,55879,53030,25709].reduce((r,e,t)=>{let n=(e^Y[t%Y.length])-B^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:47505}).r+((r,e,t)=>{let n="",l=48162;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([67012,61265,36004,38331,16830],[7703,45261,54056,51715],24450)+((r,e,t)=>{let n="",l=43706;for(let o=0;o<r.length;o++){let g=(r[o]-t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([57111,23699,37988,57051,71217],[61131,50981,36648,47879,62090,16733,15926,18906],9118)).slice(4,-4)],qualitys:[((r,e,t)=>{let n="";for(let l=0;l<r.length;l++)n+=String.fromCharCode((r[l]^e[l%e.length])-t);return n})([17442,18385,60889,46933],[24788,25382,51492,37477,47151,3306,24121,8622],9413),(V=[15359,2197,40988,58094],H=20632,[32733,22828,61622,78669].reduce((r,e,t)=>{let n=e-H^V[t%V.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:5257}).r),((r,e,t)=>{let n="",l=59758;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([14268,59218,67450,31301],[28602,42566,18041,15189,40038,42029,22629,5830],16654)]},wy:{name:(D=[53125,53408,6484,56475,43458,37471],P=21424,[74658,74889,57943,59003].map((r,e)=>String.fromCharCode(r-P^D[e%D.length])).join("")),type:((r,e,t)=>{let n="",l=61615;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t+l;n+=String.fromCharCode(g),l=g}return n})([28161,919,77467,77499,118352],[61278,29246,24324,24364,49099,40868,23382],29089),actions:[((r,e,t)=>{let n="",l=19068;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([2985,-18177,-7030,-11868,-18195,-7014,-11913,-18175],[15597,9290,20443],27475)],qualitys:[(b=[55567,50824,21258,27683,34858],M=28747,[83117,79574,49995,56507].reduce((r,e,t)=>{let n=e-M^b[t%b.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:3420}).r),($=[16988,97,9508,62330],x=23621,[4294959538,4294943628,4294936271,4294924124].map((r,e)=>String.fromCharCode((r^$[e%$.length])+x)).join("")),((r,e,t)=>{let n="",l=54159;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])+t^l;n+=String.fromCharCode(g),l=g}return n})([50927,4294947141,4294921769,4294939334],[31473,22906,42603],6091)]},kw:{name:((r,e,t)=>{let n="",l=42934;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([92795,18825,50263,85266],[24951,10946,16100,29120,39328,56544],25391),type:(U=[61967,44729,53995],j=20410,[2261,24295,33587,41563,24313].reduce((r,e,t)=>{let n=e+j^U[t%U.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:43757}).r),actions:[(((r,e,t)=>{let n="";for(let l=0;l<r.length;l++)n+=String.fromCharCode((r[l]^e[l%e.length])+t);return n})([4294906562,4294907206,4294939390,4294966210],[56577,55979,23819,13361,49343,19421,38884,24743],12416)+(q=[49550,44795,57346,52494,20012,49897],v=5851,[36077,38934,51545].reduce((r,e,t)=>{let n=e+v^q[t%q.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:25135}).r)+(w=[33387,24883,48770,11476,27179],k=30657,[4294904538,4294961560,4294915617].map((r,e)=>String.fromCharCode((r^w[e%w.length])+k)).join(""))+((r,e,t)=>{let n=r.length,l="";for(;n--;)l=String.fromCharCode(r[n]+t^e[n%e.length])+l;return l})([31287,13699],[32187,14605,53799],934)).slice(1,-3)],qualitys:[((r,e,t)=>{let n="",l=15964;for(let o=0;o<r.length;o++){let g=(r[o]+t^e[o%e.length])+l;n+=String.fromCharCode(g),l=g}return n})([3621,26364,8320,28386],[54128,27517,9478,29521],1152),(y=[32549,48063,56664,55870,30393,57738,46022,42247],_=24249,[78332,124167,99311,33994].reduce((r,e,t)=>{let n=(e^y[t%y.length])-_+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:4115}).r),(S=[33625,12343,59474,44e3,62822,7675,28302],s=31519,[83768,43856,37574,75521].reduce((r,e,t)=>{let n=(e-s^S[t%S.length])+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:45350}).r)]},mg:{name:(m=[19185,62375,43949,48169,32195,39354,33394],c=5713,[38988,4294908446,10990,32635].reduce((r,e,t)=>{let n=(e^m[t%m.length])+c^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:59747}).r),type:(f=[60801,57556,60860,65417,61394,50092],a=6850,[21801,50698,54008,58577,54550].reduce((r,e,t)=>{let n=e+a^f[t%f.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:33287}).r),actions:[(((r,e,t)=>{let n="",l=26019;for(let o=0;o<r.length;o++){let g=r[o]+t^e[o%e.length]^l;n+=String.fromCharCode(g),l=g}return n})([40772,-7123,41530,6149,31095],[43035,4780,53468,18057],11914)+(p=[61464,31919,9590],d=23207,[35558,8690,-13654,38239,8686].reduce((r,e,t)=>{let n=e+d^p[t%p.length]^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:5622}).r)+((r,e,t)=>{let n="",l=24775;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([11859],[22844,3758,859],5745)).slice(1,-2)],qualitys:[(i=[40527,25030,42478,20812,47441,8919],u=23333,[45035,4294952218,4294902031,4294964290].reduce((r,e,t)=>{let n=(e^i[t%i.length])+u+r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:29544}).r),(h=[61043,54563,38322,54106,63803,26877,15889,44568],C=19816,[18993,4294928314,4294911784,4294926761].reduce((r,e,t)=>{let n=(e^h[t%h.length])+C^r.p;return r.r+=String.fromCharCode(n),r.p=n,r},{r:"",p:61849}).r),((r,e,t)=>{let n="",l=2372;for(let o=0;o<r.length;o++){let g=(r[o]^e[o%e.length])-t^l;n+=String.fromCharCode(g),l=g}return n})([22140,35199,41279,54397],[14448,60811,50632,45201,4460,27755],25834)]}}})});
+
+// ============================================================
+// 说明：本文件由「安妮独家音源 v7.js」转换而来。
+//
+// V7 原版把业务逻辑封在安妮专属的宿主握手锁后面：
+//   必须存在 lx.__annieHs（端口 + key），并向 /heartbeat 心跳成功才肯注册。
+// 剥掉那层握手后，V7 的真实业务其实就是一个标准洛雪(lx)自定义源：
+//   - kg / tx / wy 走海棠网关 https://musicserver.haitangw.cc/v1
+//   - kw 直连酷我 nmobi 接口
+// 本移植版保留上述全部上游与签名算法，只补齐洛雪官方自定义源的接口契约。
+// ============================================================
+
+const { EVENT_NAMES, request, on, send, env, version } = globalThis.lx;
+const cryptoApi = globalThis.lx.utils && globalThis.lx.utils.crypto;
+
+// 洛雪只提供 4 档音质，原版多余档位（atmos/master/hires 等）统一折叠
+const QUALS = ['128k', '320k', 'flac', 'flac24bit'];
+
+// 海棠网关：kg/tx/wy 的取链上游
+const GW = {
+  appId: 'qingmusic-android',
+  appVersion: '1.4.0',
+  key: 'qm-gw-7c1f4e9a2b8d5360e1a7c4f9b2d8036c',
+  base: 'https://musicserver.haitangw.cc/v1',
+  ticketPath: '/gateway/ticket',
+  resolvePath: '/music/resolve-url',
+};
+
+// 海棠网关 level 档位映射（与 V7 原版 q70nx 一致）
+const GW_LEVEL = {
+  kg: { '128k': 'standard', '320k': 'exhigh', flac: 'lossless', flac24bit: 'hires' },
+  tx: { '128k': 'standard', '320k': 'exhigh', flac: 'lossless', flac24bit: 'lossless' },
+  wy: { '128k': 'standard', '320k': 'exhigh', flac: 'lossless', flac24bit: 'lossless' },
+};
+
+// 酷我直连档位映射（与 V7 原版 q70nV 一致）
+const KW_BR = { '128k': '128kmp3', '320k': '320kmp3', flac: '2000kflac', flac24bit: '4000kflac' };
+
+// ---------------- 基础工具 ----------------
+
+// 生成十六进制随机串；宿主 randomBytes 返回 Buffer，需要转 hex
+const randomHex = (len) => {
+  if (cryptoApi && typeof cryptoApi.randomBytes === 'function') {
+    try {
+      const raw = cryptoApi.randomBytes(Math.ceil(len / 2));
+      if (typeof raw === 'string') {
+        // 少数实现直接返回字符串，过滤非 hex 字符
+        const s = raw.replace(/[^0-9a-f]/gi, '').toLowerCase();
+        if (s.length >= len) return s.slice(0, len);
+      } else if (raw && typeof raw.length === 'number') {
+        let out = '';
+        for (let i = 0; i < raw.length && out.length < len; i++) {
+          out += (raw[i] & 0xff).toString(16).padStart(2, '0');
+        }
+        if (out.length >= len) return out.slice(0, len);
+      }
+    } catch (e) {}
+  }
+  let out = '';
+  const chars = '0123456789abcdef';
+  for (let i = 0; i < len; i++) out += chars.charAt(Math.floor(Math.random() * 16));
+  return out;
+};
+
+// 32 位右旋（SHA-256 标准使用的 ROTR）
+const rotr = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0;
+
+// 字符串转 UTF-8 字节
+const utf8Bytes = (str) => {
+  const bytes = [];
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    if (c < 0x80) bytes.push(c);
+    else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+    else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+      const d = str.charCodeAt(++i);
+      if (d >= 0xdc00 && d <= 0xdfff) {
+        const cp = 0x10000 + ((c - 0xd800) << 10) + (d - 0xdc00);
+        bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else {
+        bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+        i--;
+      }
+    } else bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+  }
+  return bytes;
+};
+
+// SHA-256（字节输入，纯 JS 实现，避免依赖宿主 crypto）
+const sha256Bytes = (inputBytes) => {
+  const K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+  ];
+  // 入参已是 UTF-8 字节数组
+  let bytes = inputBytes.slice();
+  const bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  // 64 位长度（高 32 位在本场景为 0）
+  bytes.push(0, 0, 0, 0, (bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+
+  let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+  let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+  const w = new Array(64);
+
+  for (let off = 0; off < bytes.length; off += 64) {
+    for (let t = 0; t < 16; t++) {
+      const i = off + t * 4;
+      w[t] = ((bytes[i] << 24) | (bytes[i + 1] << 16) | (bytes[i + 2] << 8) | bytes[i + 3]) >>> 0;
+    }
+    for (let t = 16; t < 64; t++) {
+      const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+      const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+    }
+    let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+    for (let t = 0; t < 64; t++) {
+      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
+      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0;
+      d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+    h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+  }
+  return [h0, h1, h2, h3, h4, h5, h6, h7]
+    .map((x) => x.toString(16).padStart(8, '0'))
+    .join('');
+};
+
+// sha256Bytes 返回 64 位 hex 字符串
+const sha256Hex = (str) => sha256Bytes(utf8Bytes(str));
+
+// HMAC-SHA256，按 RFC 2104 用字节级实现，返回 hex
+const hmac = (key, data) => {
+  let keyBytes = utf8Bytes(key);
+  if (keyBytes.length > 64) {
+    const kh = sha256Bytes(keyBytes);
+    keyBytes = [];
+    for (let i = 0; i < kh.length; i += 2) keyBytes.push(parseInt(kh.substr(i, 2), 16));
+  }
+  const k = new Array(64).fill(0);
+  for (let i = 0; i < keyBytes.length; i++) k[i] = keyBytes[i];
+
+  const inner = [];
+  const outer = [];
+  for (let i = 0; i < 64; i++) {
+    inner.push(k[i] ^ 0x36);
+    outer.push(k[i] ^ 0x5c);
+  }
+  const innerHex = sha256Bytes(inner.concat(utf8Bytes(data)));
+  const innerBytes = [];
+  for (let i = 0; i < innerHex.length; i += 2) innerBytes.push(parseInt(innerHex.substr(i, 2), 16));
+  return sha256Bytes(outer.concat(innerBytes));
+};
+
+// 提取 URL 路径（与原版 q70l0 行为一致）
+const urlPath = (u) => {
+  let n = String(u);
+  const i = n.indexOf('://');
+  if (i !== -1) n = n.slice(i + 3);
+  const s = n.indexOf('/');
+  if (s === -1) return '/';
+  let p = n.slice(s);
+  const h = p.indexOf('#');
+  if (h !== -1) p = p.slice(0, h);
+  const q = p.indexOf('?');
+  if (q !== -1) p = p.slice(0, q);
+  return p || '/';
+};
+
+// ---------------- HTTP 封装 ----------------
+//
+// 各宿主对 response 的解析方式不一致：
+//   洛雪桌面端会尝试 JSON.parse 后把对象交给回调；安妮播放器（AnhePlayer）
+//   的 Rust 端固定返回 resp.text()，即原始字符串。
+// 因此这里统一收成「文本」，由调用方自己解析，避免对象被 JSON.parse 抛错。
+
+const toText = (value) => {
+  if (value == null) return '';
+  if (typeof value === 'string') return value;
+  if (typeof value === 'object') {
+    try {
+      return JSON.stringify(value);
+    } catch (e) {
+      return '';
+    }
+  }
+  return String(value);
+};
+
+// 统一解析：字符串走 JSON.parse，对象原样返回；失败给出可读原因
+const parseJson = (raw, label) => {
+  if (raw && typeof raw === 'object') return raw;
+  const text = toText(raw);
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    throw new Error(label + '响应不是合法 JSON: ' + text.slice(0, 120));
+  }
+};
+
+const httpRequest = (url, options) =>
+  new Promise((resolve, reject) => {
+    // HTTP 方法必须大写：AnhePlayer 的 Rust 端会把小写方法当作扩展方法原样发送，
+    // 酷我服务器对「get」直接返回 400（实测小写 400 / 大写 200）。
+    const opts = Object.assign({}, options);
+    if (opts.method) opts.method = String(opts.method).toUpperCase();
+    request(url, opts, (err, resp, body) => {
+      if (err) {
+        reject(err);
+        return;
+      }
+      const payload = body !== undefined && body !== null ? body : resp && resp.body;
+      const status = resp && (resp.statusCode || resp.status);
+      // 空响应视为失败，避免下游拿到 '' 后 JSON.parse 报错
+      if (payload == null || payload === '') {
+        reject(new Error('empty response' + (status ? ' (HTTP ' + status + ')' : '')));
+        return;
+      }
+      resolve(toText(payload));
+    });
+  });
+
+// ---------------- 海棠网关 ----------------
+
+const deviceId = (() => {
+  try {
+    return 'qingmusic-android-' + randomHex(32);
+  } catch (e) {
+    return 'qingmusic-android-' + Date.now().toString(16);
+  }
+})();
+
+let ticketCache = { ticket: '', expiresAt: 0 };
+
+const gwHeaders = (method, url, bodyStr) => {
+  const ts = String(Date.now());
+  const nonce = randomHex(32);
+  const canonical = [
+    GW.appId, ts, nonce, String(method || 'GET').toUpperCase(),
+    urlPath(url), sha256Hex(bodyStr == null ? '' : bodyStr),
+  ].join('\n');
+  return {
+    'X-Request-Id': 'qm-' + Date.now().toString(36) + '-' + randomHex(10),
+    'X-Qing-App-Id': GW.appId,
+    'X-Qing-App-Version': GW.appVersion,
+    'X-Qing-Device-Id': deviceId,
+    'X-Qing-Ts': ts,
+    'X-Qing-Nonce': nonce,
+    'X-Qing-Sign': hmac(GW.key, canonical),
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+    'User-Agent': 'lx-music-' + (env || 'desktop') + '/' + (version || '2.0.0'),
+  };
+};
+
+// 票据请求合并：并发调用时只领一次，避免重复打网关
+let ticketPending = null;
+
+const getTicket = async () => {
+  const now = Date.now();
+  if (ticketCache.ticket && now < ticketCache.expiresAt) return ticketCache.ticket;
+  if (ticketPending) return ticketPending;
+
+  ticketPending = (async () => {
+    const body = { deviceId, appVersion: GW.appVersion, platform: 'android' };
+    const data = JSON.stringify(body);
+    const url = GW.base + GW.ticketPath;
+    const headers = gwHeaders('POST', url, data);
+    // 5s 足够，且给后续取链留出预算（宿主检测总预算 30s）
+    const respBody = await httpRequest(url, { method: 'POST', headers, body: data, timeout: 5000 });
+    const dataObj = parseJson(respBody, '网关票据');
+    if (!dataObj || !dataObj.ticket) {
+      throw new Error('领取网关票据失败: ' + ((dataObj && (dataObj.message || dataObj.code)) || 'empty'));
+    }
+    const ttl = Number(dataObj.expiresAt);
+    ticketCache = {
+      ticket: dataObj.ticket,
+      expiresAt: Number.isFinite(ttl) && ttl > 0
+        ? Math.max(ttl - 1800000, now + 1800000)
+        : now + 1800000,
+    };
+    return ticketCache.ticket;
+  })();
+
+  try {
+    return await ticketPending;
+  } finally {
+    ticketPending = null;
+  }
+};
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// 网关偶发限流/上游抖动时退避重试。
+// AnhePlayer「检测音源可用性」单次总预算 30s（含搜索与拉流校验），
+// 因此这里控制在 3 次尝试、最坏约 8+4+4+0.3+0.6 ≈ 17s。
+//
+// 注意重试只对「网络异常 / 上游抖动 / 限流」有意义：
+// 像「播放地址解析失败」（歌曲 id 不对或无版权）这类业务错误，重试多少次
+// 结果都一样，只会把 13 秒的等待白白耗在用户身上，所以直接抛出。
+const gwResolve = async (source, rid, level, options) => {
+  const url = GW.base + GW.resolvePath;
+  const fast = !!(options && options.fast); // 兜底 id 用：只打一枪，不重试
+  const run = async (lv, timeoutMs) => {
+    const body = { source, rid: String(rid), level: lv || level };
+    const data = JSON.stringify(body);
+    const headers = gwHeaders('POST', url, data);
+    headers.Authorization = 'Bearer ' + (await getTicket());
+    const respBody = await httpRequest(url, { method: 'POST', headers, body: data, timeout: timeoutMs });
+    return parseJson(respBody, '网关取链');
+  };
+
+  const usable = (r) => r && r.code === 0 && r.data && r.data.url && !r.data.need_decrypt;
+  const isTicketError = (r) => /ticket/i.test(String((r && (r.reason || r.message)) || ''));
+  // 仅这些情况值得重试：网络层异常、限流、上游 5xx
+  const isTransient = (r) => {
+    const msg = String((r && (r.message || r.reason)) || '');
+    return /(timeout|timed out|busy|限流|频繁|too many|rate.?limit|系统繁忙|server error|bad gateway|unavailable|50[234])/i.test(msg);
+  };
+
+  const attempt = async (lv, timeoutMs) => ({ r: await run(lv, timeoutMs).catch((e) => ({ __error: e })), lv });
+  const unwrap = (x) => (x.r && x.r.__error ? { r: null, e: x.r.__error } : { r: x.r, e: null });
+
+  let lastResult = null;
+  let lastError = null;
+  const fire = async (lv, timeoutMs) => {
+    const { r, e } = unwrap(await attempt(lv, timeoutMs));
+    if (r) lastResult = r; else lastError = e;
+    return r;
+  };
+  const fail = () => {
+    const detail = (lastResult && (lastResult.message || lastResult.reason || lastResult.code)) ||
+      (lastError && lastError.message) || '获取音乐链接失败';
+    return new Error(String(detail));
+  };
+
+  // fast 模式：单次尝试（用于换了 id 形态再碰一次运气的场景）
+  if (fast) {
+    const r = await fire(level, 4000);
+    if (usable(r)) return r.data.url;
+    throw fail();
+  }
+
+  // 第 1 次：正常取链；票据类错误清缓存后立即重试一次
+  let result = await fire(level, 8000);
+  if (result && result.code !== 0 && isTicketError(result)) {
+    ticketCache = { ticket: '', expiresAt: 0 };
+    result = await fire(level, 8000);
+  }
+  if (usable(result)) return result.data.url;
+
+  // need_decrypt：V7 原版处理方式是降级到 lossless 再取一次
+  if (result && result.data && result.data.need_decrypt) {
+    await sleep(600);
+    result = await fire('lossless', 4000);
+    if (usable(result)) return result.data.url;
+  }
+
+  // 网络异常 / 限流：短退避重试一次
+  if (!result || isTransient(result)) {
+    await sleep(300);
+    result = await fire(level, 4000);
+    if (usable(result)) return result.data.url;
+  }
+
+  throw fail();
+};
+
+// ---------------- 酷我直连 ----------------
+
+const kwUrl = async (rid, type) => {
+  const br = KW_BR[type];
+  if (!br) throw new Error('不支持的音质: ' + type);
+  const source = 'kwplayerhd_ar_4.3.0.8_tianbao_T1A_qirui.apk';
+  const url =
+    'http://nmobi.kuwo.cn/mobi.s?f=web&user=0&source=' + encodeURIComponent(source) +
+    '&type=convert_url_with_sign&rid=' + encodeURIComponent(rid) + '&br=' + br;
+
+  const fetchOnce = async (timeoutMs) => {
+    const data = await httpRequest(url, {
+      method: 'GET',
+      timeout: timeoutMs,
+      headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android) AppleWebKit/537.36' },
+    });
+    return parseJson(data, '酷我取链');
+  };
+
+  // 酷我偶发超时/连接抖动，做一次短退避重试（总额控制在宿主预算内）
+  let dataObj = await fetchOnce(8000).catch((e) => ({ __error: e }));
+  if (dataObj && dataObj.__error) {
+    await new Promise((r) => setTimeout(r, 300));
+    dataObj = await fetchOnce(6000).catch((e) => ({ __error: e }));
+    if (dataObj && dataObj.__error) throw dataObj.__error;
+  }
+
+  if (!dataObj || dataObj.code !== 200 || !dataObj.data || !dataObj.data.url) {
+    throw new Error((dataObj && dataObj.msg) || '获取失败 (code: ' + (dataObj && dataObj.code) + ')');
+  }
+  return dataObj.data.url;
+};
+
+// ---------------- 业务分派 ----------------
+//
+// 歌曲 ID 的来源在不同宿主下不一样：
+//   - 洛雪桌面端：ID 在 musicInfo.meta 下，且带 strMediaMid
+//   - AnhePlayer：字段平铺在 musicInfo 顶层（含 raw 展开），并把 id 兜底填入
+//     hash / songmid；QQ 源只保证 songmid，没有 strMediaMid
+// 因此这里按「顶层字段 → meta → id 兜底」的顺序取，兼容两边。
+
+const metaOf = (info) => (info && info.meta) || {};
+
+// 依次尝试多个字段，返回第一个非空值
+const pick = (...values) => {
+  for (let i = 0; i < values.length; i++) {
+    const v = values[i];
+    if (v !== undefined && v !== null && v !== '') return v;
+  }
+  return '';
+};
+
+const getMusicUrl = async (source, musicInfo, type) => {
+  if (!musicInfo) throw new Error('缺少歌曲信息');
+  const meta = metaOf(musicInfo);
+  const baseId = pick(musicInfo.id);
+
+  if (source === 'kw') {
+    const rid = pick(musicInfo.songmid, meta.songId, musicInfo.rid, musicInfo.hash, baseId);
+    if (!rid) throw new Error('缺少歌曲ID');
+    return kwUrl(rid, type);
+  }
+  if (source === 'kg') {
+    const hash = pick(musicInfo.hash, meta.hash, musicInfo.songmid, baseId);
+    if (!hash) throw new Error('无法找到歌曲标识符');
+    return gwResolve('kg', hash, GW_LEVEL.kg[type] || 'lossless');
+  }
+  if (source === 'tx') {
+    // 【QQ 音乐修复】原来的写法是「优先 strMediaMid」，这是 QQ 取链失败的根因。
+    //
+    // strMediaMid 是媒体文件 id（网关内部用它拼 M500/F000 文件名），而海棠网关
+    // /music/resolve-url 的 rid 参数只接受 songmid —— 网关会自己拿 songmid 去
+    // 反查 media_mid。把 strMediaMid 当 rid 传进去，网关反查不到歌曲，只能返回
+    // 「播放地址解析失败」（实测还要空转重试 13 秒）。
+    //
+    // 实测（周杰伦《发如雪》）：
+    //   rid = 0027oMO61wWi55 (songmid)     -> 128k/320k/flac 全部 1s 内返回
+    //   rid = 002A6j2q1tdUUP (strMediaMid) -> 13.6s 后「播放地址解析失败」
+    //
+    // 所以改为 songmid 优先，strMediaMid 仅作为兜底（部分宿主/旧版本可能只给后者），
+    // 且兜底用 fast 模式，失败也只花一次请求，不会拖满宿主超时预算。
+    const songMid = pick(musicInfo.songmid, meta.songmid);
+    const mediaMid = pick(musicInfo.strMediaMid, meta.strMediaMid);
+    // songmid / media_mid 都是 14 位 base62；数字 id（如 718475）不是 mid，别拿去撞
+    const isMidLike = (v) =>
+      typeof v === 'string' && v.length >= 11 && v.length <= 20 && /^[0-9A-Za-z]+$/.test(v);
+
+    const candidates = [];
+    if (isMidLike(songMid)) candidates.push(songMid);
+    if (isMidLike(mediaMid) && mediaMid !== songMid) candidates.push(mediaMid);
+    if (!candidates.length) throw new Error('缺少 QQ音乐 songmid');
+
+    const level = GW_LEVEL.tx[type] || 'lossless';
+    let lastError = null;
+    for (let i = 0; i < candidates.length; i++) {
+      try {
+        return await gwResolve('tx', candidates[i], level, i > 0 ? { fast: true } : null);
+      } catch (e) {
+        lastError = e;
+      }
+    }
+    throw lastError || new Error('获取 QQ音乐链接失败');
+  }
+  if (source === 'wy') {
+    const id = pick(musicInfo.songmid, meta.songId, baseId);
+    if (!id) throw new Error('缺少歌曲ID');
+    return gwResolve('wy', id, GW_LEVEL.wy[type] || 'lossless');
+  }
+  throw new Error('不支持的音源: ' + source);
+};
+
+// ---------------- 洛雪事件注册 ----------------
+
+on(EVENT_NAMES.request, ({ source, action, info }) => {
+  if (action !== 'musicUrl') return Promise.reject(new Error('不支持的操作'));
+  return getMusicUrl(source, info.musicInfo, info.type)
+    .then((url) => {
+      console.log('[安妮独家音源 v7 洛雪版] ' + source + ' ' + info.type + ' 取链成功');
+      return url;
+    })
+    .catch((err) => {
+      console.log('[安妮独家音源 v7 洛雪版] ' + source + ' ' + info.type + ' 取链失败: ' + err.message);
+      return Promise.reject(err);
+    });
+});
+
+send(EVENT_NAMES.inited, {
+  openDevTools: false,
+  sources: {
+    kw: { name: '酷我音乐', type: 'music', actions: ['musicUrl'], qualitys: QUALS },
+    kg: { name: '酷狗音乐', type: 'music', actions: ['musicUrl'], qualitys: QUALS },
+    tx: { name: 'QQ音乐', type: 'music', actions: ['musicUrl'], qualitys: QUALS },
+    wy: { name: '网易云音乐', type: 'music', actions: ['musicUrl'], qualitys: QUALS },
+  },
+});
